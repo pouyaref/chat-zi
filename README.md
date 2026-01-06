@@ -131,6 +131,30 @@ npm run dev:socket
 
 - در production باید از دیتابیس واقعی (مثل PostgreSQL یا MongoDB) استفاده کنید
 - JWT_SECRET را در production تغییر دهید
+
+## Deploy در Vercel
+
+### 1. تنظیم Environment Variables
+
+در Vercel Dashboard، به Settings > Environment Variables بروید و این متغیرها را اضافه کنید:
+
+```
+JWT_SECRET=your-secret-key-change-in-production
+NEXT_PUBLIC_SOCKET_URL=your-socket-server-url (اختیاری)
+NEXT_PUBLIC_SUPABASE_URL=your-supabase-url (اختیاری)
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key (اختیاری)
+```
+
+**نکته:** اگر Supabase تنظیم نکنید، سیستم از memory storage استفاده می‌کند.
+
+### 2. Deploy
+
+1. پروژه را به GitHub push کنید
+2. در Vercel، پروژه را import کنید
+3. Environment Variables را تنظیم کنید
+4. Deploy کنید
+
+**نکته:** Socket.io server باید جداگانه deploy شود (مثلاً در Railway یا Render).
 - برای production باید از HTTPS استفاده کنید
 - ممکن است نیاز به STUN/TURN servers اضافی برای WebRTC داشته باشید
 

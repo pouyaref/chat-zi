@@ -6,10 +6,10 @@ const API_BASE_URL = "https://soupabase.com";
 // GET /api/soups/category/[category] - دریافت سوپ‌ها بر اساس دسته‌بندی
 export async function GET(
   request: NextRequest,
-  { params }: { params: { category: string } }
+  { params }: { params: Promise<{ category: string }> }
 ) {
   try {
-    const { category } = params;
+    const { category } = await params;
 
     const response = await fetch(`${API_BASE_URL}/soup/category/${category}`, {
       next: { revalidate: 60 },
