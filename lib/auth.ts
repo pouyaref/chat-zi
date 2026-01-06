@@ -39,6 +39,7 @@ export async function createUser(
   
   // اگر Supabase موجود است، از آن استفاده کن
   if (supabase) {
+    console.log('Attempting to create user in Supabase...');
     const { data, error } = await supabase
       .from('users')
       .insert([
@@ -52,7 +53,10 @@ export async function createUser(
       .single();
 
     if (error) {
-      console.error('Supabase insert error:', error);
+      console.error('❌ Supabase insert error:', error);
+      console.error('Error code:', error.code);
+      console.error('Error message:', error.message);
+      console.error('Error details:', error.details);
       // اگر خطای unique constraint است، پیام بهتری بده
       if (error.code === '23505' || error.message?.includes('duplicate') || error.message?.includes('unique') || error.code === 'PGRST301') {
         // بررسی اینکه کدام فیلد تکراری است
@@ -69,9 +73,11 @@ export async function createUser(
     }
 
     if (!data) {
+      console.error('❌ No data returned from Supabase insert');
       throw new Error('خطا در ایجاد کاربر');
     }
 
+    console.log('✅ User created successfully in Supabase:', data.id);
     return {
       id: data.id,
       username: data.username,
@@ -79,6 +85,8 @@ export async function createUser(
       password: data.password,
       createdAt: new Date(data.created_at),
     };
+  } else {
+    console.warn('⚠️ Supabase not available, using memory storage');
   }
 
   // Fallback به memory storage

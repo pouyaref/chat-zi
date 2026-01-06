@@ -136,16 +136,33 @@ npm run dev:socket
 
 ### 1. تنظیم Environment Variables
 
-در Vercel Dashboard، به Settings > Environment Variables بروید و این متغیرها را اضافه کنید:
+در Vercel Dashboard، به **Settings > Environment Variables** بروید و این متغیرها را اضافه کنید:
 
+**الزامی:**
 ```
 JWT_SECRET=your-secret-key-change-in-production
-NEXT_PUBLIC_SOCKET_URL=your-socket-server-url (اختیاری)
-NEXT_PUBLIC_SUPABASE_URL=your-supabase-url (اختیاری)
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key (اختیاری)
 ```
 
-**نکته:** اگر Supabase تنظیم نکنید، سیستم از memory storage استفاده می‌کند.
+**برای Supabase (برای ذخیره‌سازی دائمی):**
+```
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
+```
+
+**اختیاری:**
+```
+NEXT_PUBLIC_SOCKET_URL=your-socket-server-url
+```
+
+**⚠️ نکات مهم:**
+1. **بعد از اضافه کردن Environment Variables، باید پروژه را دوباره deploy کنید**
+2. اگر Supabase تنظیم نکنید، سیستم از memory storage استفاده می‌کند (با restart پاک می‌شود)
+3. برای دریافت Supabase credentials:
+   - به [supabase.com](https://supabase.com) بروید
+   - پروژه خود را باز کنید
+   - به **Settings > API** بروید
+   - **Project URL** را در `NEXT_PUBLIC_SUPABASE_URL` قرار دهید
+   - **anon public** key را در `NEXT_PUBLIC_SUPABASE_ANON_KEY` قرار دهید
 
 ### 2. Deploy
 
